@@ -1,0 +1,49 @@
+/* Estilos específicos do app Rotinas (a base vem de ../../shared/ui.css). */
+
+.data-hoje { margin: 0 0 4px; color: var(--texto-2); }
+.data-hoje::first-letter { text-transform: uppercase; }
+
+.sequencia {
+  display: flex; align-items: center; gap: 12px;
+  background: linear-gradient(135deg, #1E293B, #273449);
+}
+.sequencia .num { white-space: nowrap; font-size: 32px; font-weight: 800; color: var(--aviso); line-height: 1; }
+
+.grupo-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 20px 0 8px; }
+.grupo-topo h2 { margin: 0; font-size: 18px; }
+.grupo-topo + .progresso { margin-bottom: 12px; height: 6px; }
+
+.rotina { display: flex; align-items: center; gap: 12px; transition: opacity .3s, transform .3s; }
+.rotina .info { flex: 1; min-width: 0; }
+.rotina .info h3 { margin-bottom: 4px; }
+.rotina.saindo { opacity: 0; transform: translateX(60px); }
+.concluir { min-width: 104px; }
+
+.linha { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.filtros { display: flex; gap: 8px; margin-bottom: 12px; }
+.filtros select { flex: 1; }
+
+.ep h3 { cursor: pointer; }
+.ep .etapas { display: grid; gap: 0; margin: 8px 0; }
+.ep select { margin-top: 8px; }
+.shorts { display: flex; align-items: center; gap: 12px; }
+.shorts .n { min-width: 48px; text-align: center; font-weight: 700; font-size: 18px; }
+.shorts button { width: 44px; padding: 0; font-size: 22px; }
+
+.st-Ideia { background: #334155; color: #CBD5E1; }
+.st-Em-Producao { background: #713F12; color: #FDE68A; }
+.st-Pronto-para-Postar { background: #1E3A8A; color: #BFDBFE; }
+.st-Publicado { background: #14532D; color: #BBF7D0; }
+.st-Em-Validacao { background: #1E3A8A; color: #BFDBFE; }
+.st-Validado-Escalar { background: #14532D; color: #BBF7D0; }
+.st-Pausado { background: #334155; color: #CBD5E1; }
+
+.toque { cursor: pointer; }
+.toque:active { background: var(--cartao-2); }
+
+.voltar { padding-left: 0; margin-left: -4px; }
+
+.semana-topo { display: flex; justify-content: space-between; margin: 20px 0 8px; color: var(--texto-2); font-size: 14px; font-weight: 600; }
+.check-item { display: flex; gap: 12px; }
+.check-item .quando { color: var(--texto-2); font-size: 14px; min-width: 64px; }
+.check-item .obs { font-style: italic; color: var(--texto-2); font-size: 14px; margin-top: 2px; }

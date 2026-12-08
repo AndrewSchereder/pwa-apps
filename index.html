@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F172A">
+  <title>Meus apps</title>
+  <link rel="stylesheet" href="./shared/ui.css">
+  <style>
+    .app { display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; }
+    .app img { width: 56px; height: 56px; border-radius: 13px; flex: none; }
+    .app h3 { margin: 0 0 2px; }
+    .dica { margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <h1>Meus apps</h1>
+  <div id="lista"><p class="suave">Carregando…</p></div>
+  <p class="suave pequeno dica">
+    Para instalar no iPhone: abra o app no Safari, toque em
+    <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.
+  </p>
+  <script type="module">
+    import { esc } from './shared/ui.js';
+    const lista = document.getElementById('lista');
+    try {
+      const apps = await (await fetch('./apps.json', { cache: 'no-cache' })).json();
+      lista.innerHTML = apps.map((a) => `
+        <a class="cartao app" href="./apps/${esc(a.slug)}/">
+          <img src="./${esc(a.icone)}" alt="">
+          <div><h3>${esc(a.nome)}</h3><p class="suave pequeno">${esc(a.descricao)}</p></div>
+        </a>`).join('') || '<p class="vazio">Nenhum app ainda.</p>';
+    } catch (e) {
+      lista.innerHTML = '<p class="suave">Não foi possível carregar a lista de apps.</p>';
+    }
+  </script>
+</body>
+</html>

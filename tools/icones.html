@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerar ícones PNG</title>
+  <link rel="stylesheet" href="../shared/ui.css">
+</head>
+<body>
+  <h1>Gerar ícones</h1>
+  <p class="suave">
+    Rode <code>python3 -m http.server 8080</code> na raiz e abra
+    <code>http://localhost:8080/tools/icones.html</code> no computador.
+    Informe a pasta do app; os PNGs (180, 192, 512) são gerados a partir de
+    <code>icons/icon.svg</code> e baixados. Depois copie-os para <code>icons/</code> do app.
+  </p>
+  <label class="campo"><span>Pasta (ex.: apps/rotinas-youtube ou _template)</span>
+    <input id="pasta" value="apps/rotinas-youtube"></label>
+  <button class="primario largo" id="gerar">Gerar e baixar PNGs</button>
+  <div id="previas" style="display:flex;gap:12px;margin-top:16px;align-items:end"></div>
+  <script type="module">
+    document.getElementById('gerar').onclick = async () => {
+      const pasta = document.getElementById('pasta').value.replace(/\/$/, '');
+      const svg = await (await fetch(`../${pasta}/icons/icon.svg`, { cache: 'no-cache' })).text();
+      const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+      const img = new Image();
+      await new Promise((ok, erro) => { img.onload = ok; img.onerror = erro; img.src = url; });
+      const previas = document.getElementById('previas');
+      previas.innerHTML = '';
+      for (const t of [180, 192, 512]) {
+        const c = document.createElement('canvas');
+        c.width = c.height = t;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#0F172A'; // fundo sólido: o iOS não aceita transparência
+        ctx.fillRect(0, 0, t, t);
+        ctx.drawImage(img, 0, 0, t, t);
+        c.style.width = Math.min(t, 128) + 'px';
+        previas.appendChild(c);
+        const a = document.createElement('a');
+        a.href = c.toDataURL('image/png');
+        a.download = `icon-${t}.png`;
+        a.click();
+      }
+      URL.revokeObjectURL(url);
+    };
+  </script>
+</body>
+</html>

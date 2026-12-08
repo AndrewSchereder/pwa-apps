@@ -1,0 +1,192 @@
+/* shared/ui.css — estilos base de todos os apps (tema escuro, safe-area, toque). */
+
+:root {
+  --fundo: #0F172A;
+  --cartao: #1E293B;
+  --cartao-2: #273449;
+  --borda: #334155;
+  --texto: #F8FAFC;
+  --texto-2: #94A3B8;
+  --destaque: #38BDF8;
+  --destaque-texto: #0F172A;
+  --ok: #22C55E;
+  --perigo: #EF4444;
+  --aviso: #F59E0B;
+  --raio: 14px;
+  --abas-altura: 64px;
+  --topo: env(safe-area-inset-top, 0px);
+  --base: env(safe-area-inset-bottom, 0px);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  padding: calc(var(--topo) + 8px) calc(env(safe-area-inset-right, 0px) + 16px)
+           calc(var(--base) + 24px) calc(env(safe-area-inset-left, 0px) + 16px);
+}
+
+body.com-abas { padding-bottom: calc(var(--abas-altura) + var(--base) + 24px); }
+
+h1 { font-size: 28px; margin: 8px 0 16px; letter-spacing: -0.02em; }
+h2 { font-size: 20px; margin: 20px 0 10px; }
+h3 { font-size: 17px; margin: 0 0 6px; }
+p { margin: 0 0 8px; }
+a { color: var(--destaque); }
+.suave { color: var(--texto-2); }
+.pequeno { font-size: 14px; }
+.oculto { display: none !important; }
+
+/* Cartões */
+.cartao {
+  background: var(--cartao);
+  border-radius: var(--raio);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+/* Botões: alvo de toque >= 44px */
+button, .botao {
+  font: inherit;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--cartao-2);
+  color: var(--texto);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+button:active, .botao:active { transform: scale(0.97); }
+button:disabled { opacity: 0.5; }
+.primario { background: var(--destaque); color: var(--destaque-texto); font-weight: 600; }
+.perigo { background: var(--perigo); color: #fff; font-weight: 600; }
+.fantasma { background: transparent; color: var(--destaque); }
+.largo { width: 100%; min-height: 52px; font-size: 17px; }
+
+/* Botão flutuante (ação principal, perto do polegar) */
+.fab {
+  position: fixed;
+  right: calc(env(safe-area-inset-right, 0px) + 20px);
+  bottom: calc(var(--abas-altura) + var(--base) + 16px);
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  font-size: 30px; line-height: 1;
+  background: var(--destaque); color: var(--destaque-texto);
+  box-shadow: 0 6px 20px rgba(0,0,0,.45);
+  z-index: 20;
+}
+
+/* Formulários: fonte 16px evita zoom automático do iOS */
+label.campo { display: block; margin-bottom: 14px; }
+label.campo > span { display: block; font-size: 14px; color: var(--texto-2); margin-bottom: 6px; }
+input, select, textarea {
+  font: inherit; font-size: 16px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--borda);
+  background: var(--fundo);
+  color: var(--texto);
+}
+textarea { min-height: 88px; resize: vertical; }
+input[type="checkbox"] { width: 24px; height: 24px; min-height: 0; accent-color: var(--destaque); }
+label.check { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+
+/* Abas fixas na parte inferior */
+nav.abas {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: flex;
+  background: rgba(15, 23, 42, 0.92);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--borda);
+  padding: 0 env(safe-area-inset-right, 0px) var(--base) env(safe-area-inset-left, 0px);
+  z-index: 30;
+}
+nav.abas button {
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  height: var(--abas-altura);
+  background: none;
+  border-radius: 0;
+  font-size: 11px;
+  color: var(--texto-2);
+  padding: 6px 2px;
+}
+nav.abas button .ic { font-size: 22px; line-height: 1; }
+nav.abas button[aria-current="page"] { color: var(--destaque); }
+
+/* Barra de progresso */
+.progresso { height: 10px; background: var(--fundo); border-radius: 99px; overflow: hidden; }
+.progresso > div { height: 100%; background: var(--destaque); border-radius: 99px; transition: width .3s; }
+.progresso.completo > div { background: var(--ok); }
+
+/* Etiquetas */
+.etiqueta {
+  display: inline-block;
+  font-size: 12px; font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: var(--cartao-2);
+  color: var(--texto-2);
+}
+
+/* Diálogos próprios (no lugar de alert/confirm/prompt) */
+dialog {
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - var(--topo) - var(--base) - 24px);
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: var(--cartao);
+  color: var(--texto);
+  overflow: hidden;
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+dialog .dlg-corpo { padding: 20px; overflow-y: auto; max-height: calc(100dvh - var(--topo) - var(--base) - 110px); }
+dialog .dlg-acoes {
+  display: flex; gap: 10px; padding: 12px 20px 16px;
+  border-top: 1px solid var(--borda);
+}
+dialog .dlg-acoes button { flex: 1; }
+dialog h2 { margin-top: 0; }
+
+/* Aviso rápido (toast) */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--abas-altura) + var(--base) + 16px);
+  transform: translateX(-50%);
+  width: min(520px, calc(100vw - 24px));
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 8px 8px 16px;
+  background: #F8FAFC; color: #0F172A;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.5);
+  z-index: 50;
+  animation: toast-in .2s ease-out;
+}
+.toast span { flex: 1; }
+.toast button { background: transparent; color: #0369A1; font-weight: 700; }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 12px); } }
+
+.vazio { text-align: center; padding: 48px 16px; color: var(--texto-2); font-size: 18px; }
