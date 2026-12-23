@@ -18,7 +18,7 @@
 <body>
   <main>
     <header>
-      <button class="topo" data-abre="historico" aria-label="Histórico">
+      <button class="topo" id="abre-hist" data-abre="historico" aria-label="Histórico">
         <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3.5 2"/></svg>
       </button>
       <button class="topo" data-abre="ajustes" aria-label="Ajustes">
@@ -26,6 +26,7 @@
       </button>
     </header>
 
+    <div id="calculadora" class="tela">
     <section id="visor">
       <div id="linha"></div>
       <output id="valor" aria-live="polite">00:00:00</output>
@@ -52,6 +53,34 @@
       </button>
       <button class="igual" data-t="=" aria-label="Igual">=</button>
     </section>
+    </div>
+
+    <div id="contador" class="tela" hidden>
+      <div class="caixa">
+        <div class="janela">
+          <div id="rodinhas" aria-hidden="true"></div>
+          <output id="total" class="so-leitor">0</output>
+        </div>
+        <div class="comandos">
+          <button id="mais" aria-label="Somar um"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></button>
+          <div class="lado">
+            <div><button id="zerar" aria-label="Zerar contagem">
+              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>
+            </button><span>zerar</span></div>
+            <div><button id="menos" aria-label="Subtrair um">−</button><span>voltar 1</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav>
+      <button data-aba="calculadora">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h3.5"/></svg>Calculadora
+      </button>
+      <button data-aba="contador">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M9 6v12M15 6v12"/></svg>Contador
+      </button>
+    </nav>
   </main>
 
   <dialog id="historico">
@@ -74,6 +103,13 @@
 
   <dialog id="ajustes">
     <div class="cab"><h2>Ajustes</h2><button data-fecha>Fechar</button></div>
+    <div class="opcao">
+      <span>Botão + do contador</span>
+      <div>
+        <button data-lado-mais="esquerda">Esquerda</button>
+        <button data-lado-mais="direita">Direita</button>
+      </div>
+    </div>
     <div class="acoes">
       <button id="exportar">Exportar backup</button>
       <button id="importar">Importar backup</button>

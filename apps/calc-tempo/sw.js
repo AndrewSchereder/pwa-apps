@@ -1,5 +1,5 @@
 // Incrementar a VERSION a cada alteração no app.
-const VERSION = 'calc-tempo-v4';
+const VERSION = 'calc-tempo-v5';
 importScripts('../../shared/sw-base.js');
 iniciarSW({
   versao: VERSION,
@@ -8,6 +8,7 @@ iniciarSW({
     './index.html',
     './app.js',
     './calc.js',
+    './contador.js',
     './style.css',
     './manifest.webmanifest',
     './icons/icon.svg',

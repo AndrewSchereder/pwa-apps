@@ -1,4 +1,5 @@
 import { Calculadora, calcular, formatar } from './calc.js';
+import { criarContador, contagemOk } from './contador.js';
 import { abrirBanco } from '../../shared/db.js';
 import { exportarBackup, lerBackup } from '../../shared/backup.js';
 
@@ -51,12 +52,49 @@ function ajustar(el, max) {
 }
 
 let relogioAviso;
-function avisar(texto) {
-  $('aviso').textContent = texto;
-  $('aviso').classList.add('on');
+function avisar(texto, rotulo, acao) {
+  const aviso = $('aviso');
+  const fechar = () => { aviso.classList.remove('on', 'com-acao'); aviso.querySelector('button')?.remove(); };
+  aviso.textContent = texto;
+  aviso.classList.toggle('com-acao', !!acao);
+  if (acao) {
+    const b = document.createElement('button');
+    b.textContent = rotulo;
+    b.onclick = () => { fechar(); acao(); };
+    aviso.append(b);
+  }
+  aviso.classList.add('on');
   clearTimeout(relogioAviso);
-  relogioAviso = setTimeout(() => $('aviso').classList.remove('on'), 2200);
+  relogioAviso = setTimeout(fechar, acao ? 5000 : 2200);
 }
+
+// ---------- contador e abas ----------
+const contador = criarContador(
+  (total) => salvar(() => db.put('config', { id: 'contador', valor: total })),
+  avisar,
+);
+
+let aba = 'calculadora';
+function trocarAba(nova) {
+  aba = nova;
+  for (const id of ['calculadora', 'contador']) $(id).hidden = id !== aba;
+  document.querySelectorAll('[data-aba]').forEach((b) => {
+    if (b.dataset.aba === aba) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
+  $('abre-hist').style.visibility = aba === 'calculadora' ? '' : 'hidden';
+  localStorage.setItem('calc-tempo:aba', aba);
+  if (aba === 'calculadora') desenhar(); // a fonte do visor depende da largura visível
+}
+document.querySelectorAll('[data-aba]').forEach((b) => { b.onclick = () => trocarAba(b.dataset.aba); });
+
+function lado(novo) {
+  $('contador').dataset.lado = novo;
+  localStorage.setItem('calc-tempo:lado', novo);
+  document.querySelectorAll('[data-lado-mais]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ladoMais === novo));
+}
+document.querySelectorAll('[data-lado-mais]').forEach((b) => { b.onclick = () => lado(b.dataset.ladoMais); });
+lado(localStorage.getItem('calc-tempo:lado') === 'esquerda' ? 'esquerda' : 'direita');
 
 // ---------- teclado ----------
 function tecla(t) {
@@ -79,6 +117,11 @@ $('teclado').addEventListener('click', (e) => {
 const FISICO = { '*': '×', x: '×', '/': '÷', '-': '−', '+': '+', '=': '=', Enter: '=', Backspace: 'apagar', Escape: 'AC', Delete: 'AC', ':': 'sep', '.': 'sep', ',': 'sep', r: 'alternar', m: 'M' };
 addEventListener('keydown', (e) => {
   if (document.querySelector('dialog[open]') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (aba === 'contador') {
+    if (e.key === '+' || e.key === 'ArrowUp') contador.somar();
+    else if (e.key === '-' || e.key === 'ArrowDown') contador.subtrair();
+    return;
+  }
   const t = /^\d$/.test(e.key) ? e.key : FISICO[e.key];
   if (!t) return;
   e.preventDefault();
@@ -169,6 +212,8 @@ $('arquivo').onchange = async (e) => {
       memoria = { k: mem.k, v: mem.v };
       await salvar(() => db.put('config', { id: 'memoria', valor: memoria }));
     }
+    const contagem = dados.config?.find((c) => c.id === 'contador')?.valor;
+    if (contagemOk(contagem)) contador.mudar(contagem);
     $('ajustes').close();
     desenhar();
     avisar('Backup importado');
@@ -187,6 +232,7 @@ $('confirma-sim').onclick = () => {
 };
 
 // ---------- início ----------
+trocarAba(localStorage.getItem('calc-tempo:aba') === 'contador' ? 'contador' : 'calculadora');
 desenhar();
 addEventListener('resize', desenhar);
 
@@ -200,6 +246,9 @@ try {
   const salvos = await db.all('historico');
   historico = [...historico, ...salvos].sort((a, b) => b.ts - a.ts);
   memoria ??= (await db.get('config', 'memoria'))?.valor ?? null;
+  const contagem = (await db.get('config', 'contador'))?.valor;
+  // Soma, para não perder toques dados antes de o banco abrir.
+  if (contagemOk(contagem)) contador.mudar(contador.total() + contagem);
   desenhar();
 } catch (e) { console.error('Banco indisponível', e); }
 

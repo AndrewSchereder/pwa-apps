@@ -63,6 +63,7 @@ export class Calculadora {
     this.op = null;
     this.conta = '';     // conta concluída, para a linha pequena
     this.fmt = 0;
+    this.tocou = false;  // já digitou algo depois da operação?
     this.erro = false;
   }
 
@@ -83,6 +84,7 @@ export class Calculadora {
   comecarEntrada() {
     if (this.erro) this.limpar();
     this.fmt = 0;
+    this.tocou = true;
     if (this.atual) {
       this.atual = null;
       if (!this.op) { this.conta = ''; this.tipo = 't'; }
@@ -129,6 +131,7 @@ export class Calculadora {
     this.atual = null;
     this.conta = '';
     this.fmt = 0;
+    this.tocou = false;
     this.tipo = op === '×' || op === '÷' ? 'n' : this.acum.k;
   }
 
@@ -177,7 +180,8 @@ export class Calculadora {
       const [i, f] = this.bruto.split(',');
       return numero(Number(i)) + (f === undefined ? '' : ',' + f);
     }
-    if (this.op && !this.atual) return this.tipo === 'n' ? '0' : '00:00:00';
+    // Depois da operação, o número continua no visor até digitar o próximo.
+    if (this.op && !this.atual && this.tocou) return this.tipo === 'n' ? '0' : '00:00:00';
     return formatar(this.valor(), this.fmt);
   }
 
@@ -189,6 +193,7 @@ export class Calculadora {
   modo() {
     if (this.erro) return '';
     if (this.atual) return this.atual.k === 'n' ? 'número' : FORMATOS[this.fmt];
-    return this.tipo === 'n' ? 'número' : 'tempo';
+    const nome = this.tipo === 'n' ? 'número' : 'tempo';
+    return (this.op === '×' || this.op === '÷') && !this.tocou ? 'próximo: ' + nome : nome;
   }
 }
