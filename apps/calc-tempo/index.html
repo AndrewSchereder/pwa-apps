@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Calc Tempo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Calc Tempo">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#0B0E14">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <button class="topo" data-abre="historico" aria-label="Histórico">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3.5 2"/></svg>
+      </button>
+      <button class="topo" data-abre="ajustes" aria-label="Ajustes">
+        <svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>
+      </button>
+    </header>
+
+    <section id="visor">
+      <div id="linha"></div>
+      <output id="valor" aria-live="polite">00:00:00</output>
+      <div id="etiquetas"><span id="mem" hidden></span><span id="modo">tempo</span></div>
+    </section>
+
+    <section id="teclado">
+      <button class="fn" data-t="AC">AC</button>
+      <button class="fn" data-t="apagar" aria-label="Apagar">
+        <svg viewBox="0 0 24 24"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7zM11.5 9.5l5 5M16.5 9.5l-5 5"/></svg>
+      </button>
+      <button class="fn" data-t="M" aria-label="Memória">M</button>
+      <button class="op" data-t="÷" aria-label="Dividir">÷</button>
+      <button data-t="7">7</button><button data-t="8">8</button><button data-t="9">9</button>
+      <button class="op" data-t="×" aria-label="Multiplicar">×</button>
+      <button data-t="4">4</button><button data-t="5">5</button><button data-t="6">6</button>
+      <button class="op" data-t="−" aria-label="Subtrair">−</button>
+      <button data-t="1">1</button><button data-t="2">2</button><button data-t="3">3</button>
+      <button class="op" data-t="+" aria-label="Somar">+</button>
+      <button data-t="0">0</button>
+      <button data-t="sep" id="sep">:</button>
+      <button class="fn" data-t="alternar" aria-label="Converter">
+        <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14.3 4L20 15M20 20v-5h-5"/></svg>
+      </button>
+      <button class="igual" data-t="=" aria-label="Igual">=</button>
+    </section>
+  </main>
+
+  <dialog id="historico">
+    <div class="cab"><h2>Histórico</h2><button data-fecha>Fechar</button></div>
+    <p id="vazio">Suas contas vão aparecer aqui.</p>
+    <ul id="lista"></ul>
+  </dialog>
+
+  <dialog id="memoria">
+    <div class="cab"><h2>Memória</h2><button data-fecha>Fechar</button></div>
+    <p id="mem-valor"></p>
+    <div class="acoes">
+      <button data-m="usar">Usar na conta</button>
+      <button data-m="guardar">Guardar o valor do visor</button>
+      <button data-m="somar">Somar o visor à memória</button>
+      <button data-m="subtrair">Subtrair o visor da memória</button>
+      <button data-m="limpar" class="perigo">Limpar memória</button>
+    </div>
+  </dialog>
+
+  <dialog id="ajustes">
+    <div class="cab"><h2>Ajustes</h2><button data-fecha>Fechar</button></div>
+    <div class="acoes">
+      <button id="exportar">Exportar backup</button>
+      <button id="importar">Importar backup</button>
+      <button id="apagar-hist" class="perigo">Apagar histórico</button>
+    </div>
+    <input type="file" id="arquivo" accept=".json,application/json" hidden>
+  </dialog>
+
+  <dialog id="confirma">
+    <h2>Apagar todo o histórico?</h2>
+    <p>Isso não pode ser desfeito.</p>
+    <div class="acoes">
+      <button id="confirma-sim" class="perigo">Apagar histórico</button>
+      <button data-fecha>Cancelar</button>
+    </div>
+  </dialog>
+
+  <div id="aviso" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

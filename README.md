@@ -6,6 +6,7 @@ Regras e estrutura do repositório: veja [CLAUDE.md](CLAUDE.md).
 | App | Pasta |
 |---|---|
 | Rotinas (YouTube) | [apps/rotinas-youtube](apps/rotinas-youtube/) |
+| Calc Tempo | [apps/calc-tempo](apps/calc-tempo/) |
 
 Testar localmente: `python3 -m http.server 8080` na raiz e abrir
 `http://localhost:8080/`.

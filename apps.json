@@ -4,5 +4,11 @@
     "nome": "Rotinas",
     "descricao": "Rotinas do dia, produção de episódios e meta de validação dos canais.",
     "icone": "apps/rotinas-youtube/icons/icon-192.png"
+  },
+  {
+    "slug": "calc-tempo",
+    "nome": "Calc Tempo",
+    "descricao": "Calculadora de horas, minutos e segundos.",
+    "icone": "apps/calc-tempo/icons/icon-192.png"
   }
 ]
