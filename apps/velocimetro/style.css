@@ -1,0 +1,74 @@
+/* Estilos do Velocímetro (a base vem de ../../shared/ui.css). */
+
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { padding: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+:root { --cor-vel: #F8FAFC; --alerta: #FF3B30; }
+
+/* Painel que gira/espelha. --larg/--alt trocam em 90°/270°. */
+#painel {
+  position: fixed;
+  left: 50%; top: 50%;
+  width: var(--larg, 100vw);
+  height: var(--alt, 100dvh);
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scaleX(var(--espelho, 1));
+  display: flex; flex-direction: column;
+  touch-action: manipulation; /* toque duplo não dá zoom */
+  padding: calc(var(--topo) + 8px) calc(env(safe-area-inset-right, 0px) + 16px)
+           calc(var(--base) + 12px) calc(env(safe-area-inset-left, 0px) + 16px);
+}
+body.girado #painel { padding: 16px max(env(safe-area-inset-top, 0px), 16px); }
+
+.topo { display: flex; justify-content: space-between; align-items: center; }
+.redondo { width: 48px; height: 48px; padding: 0; border-radius: 50%; font-size: 22px; }
+
+.gps { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--texto-2); }
+.gps i { width: 12px; height: 12px; border-radius: 50%; background: #64748B; }
+.gps.bom i { background: #22C55E; }
+.gps.medio i { background: #F59E0B; }
+.gps.ruim i, .gps.sem i { background: #EF4444; }
+
+#centro {
+  flex: 1; min-height: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+#vel {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  color: var(--cor-vel);
+  /* 3 dígitos cabem na largura; limitado pela altura também */
+  font-size: min(calc(var(--larg, 100vw) * 0.42), calc(var(--alt, 100dvh) * 0.42));
+  transition: color .2s;
+}
+#unidade { font-size: min(calc(var(--larg, 100vw) * 0.07), 40px); color: var(--texto-2); font-weight: 600; }
+#limite-txt { margin-top: 8px; font-size: 15px; color: var(--texto-2); }
+body.acima #vel { color: var(--alerta); }
+
+#viagem { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; margin-bottom: 12px; }
+#viagem b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+#viagem span { font-size: 12px; color: var(--texto-2); }
+.botoes { display: flex; gap: 10px; }
+.botoes button { flex: 1; min-height: 56px; font-size: 17px; }
+
+/* ---------- Modo HUD ---------- */
+body.hud { background: #000; }
+body.hud #vel { color: var(--cor-hud); text-shadow: 0 0 12px var(--cor-hud); font-size: min(calc(var(--larg, 100vw) * 0.5), calc(var(--alt, 100dvh) * 0.6)); }
+body.hud #unidade { color: var(--cor-hud); opacity: .8; }
+body.hud.acima #vel { color: var(--alerta); text-shadow: 0 0 12px var(--alerta); }
+body.hud.acima #unidade { color: var(--alerta); }
+body.hud #limite-txt, body.hud #viagem { display: none; }
+body.hud .controle { opacity: 0; pointer-events: none; transition: opacity .2s; }
+body.hud.mostrar-controles .controle { opacity: 1; pointer-events: auto; }
+body.hud .gps { visibility: hidden; }
+
+/* ---------- Tela inicial ---------- */
+#inicio {
+  position: fixed; inset: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--fundo); padding: 24px;
+}
+.inicio-caixa { width: min(420px, 100%); text-align: center; }
+.inicio-caixa h1 { font-size: 34px; }
+.inicio-caixa .largo { margin: 16px 0; }

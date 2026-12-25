@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Velocímetro">
+  <meta name="theme-color" content="#0F172A">
+  <title>Velocímetro</title>
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="../../shared/ui.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Painel: tudo que gira/espelha junto -->
+  <div id="painel">
+    <div class="topo controle">
+      <span id="gps" class="gps sem"><i></i><span id="gps-txt">Sem GPS</span></span>
+      <button id="b-ajustes" class="redondo" aria-label="Ajustes">⚙️</button>
+    </div>
+
+    <div id="centro">
+      <div id="vel">--</div>
+      <div id="unidade">km/h</div>
+      <div id="limite-txt" class="oculto"></div>
+    </div>
+
+    <div class="base controle">
+      <div id="viagem">
+        <div><b id="v-max">0</b><span>máx</span></div>
+        <div><b id="v-media">0</b><span>média</span></div>
+        <div><b id="v-dist">0,0</b><span id="v-dist-un">km</span></div>
+        <div><b id="v-tempo">0:00</b><span>tempo</span></div>
+      </div>
+      <div class="botoes">
+        <button id="b-zerar">Zerar viagem</button>
+        <button id="b-hud" class="primario">Modo HUD</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tela inicial: o toque libera GPS, tela ligada e som -->
+  <div id="inicio">
+    <div class="inicio-caixa">
+      <h1>Velocímetro</h1>
+      <p class="suave">Configure antes de sair.<br><b>Não mexa no celular dirigindo.</b></p>
+      <button id="b-iniciar" class="primario largo">Iniciar</button>
+      <p id="aviso-gps" class="pequeno suave"></p>
+    </div>
+  </div>
+
+  <dialog id="dlg-ajustes">
+    <form method="dialog">
+      <div class="dlg-corpo">
+        <h2>Ajustes</h2>
+        <label class="campo"><span>Unidade</span>
+          <select name="unidade"><option value="kmh">km/h</option><option value="mph">mph</option></select></label>
+        <label class="campo"><span>Limite de alerta (0 = desligado)</span>
+          <input name="limite" type="number" inputmode="numeric" min="0" max="400" step="1"></label>
+        <label class="check"><input type="checkbox" name="bipe"> Bipe ao passar do limite</label>
+        <label class="campo"><span>Cor do HUD</span>
+          <select name="corHud">
+            <option value="verde">Verde</option><option value="branco">Branco</option>
+            <option value="ciano">Ciano</option><option value="ambar">Âmbar</option>
+          </select></label>
+        <label class="check"><input type="checkbox" name="espelhar"> Espelhar no modo HUD</label>
+        <label class="campo"><span>Rotação do conteúdo</span>
+          <select name="rotacao">
+            <option value="0">0°</option><option value="90">90°</option>
+            <option value="180">180°</option><option value="270">270°</option>
+          </select></label>
+        <label class="campo"><span>Suavização da leitura</span>
+          <select name="suavizacao">
+            <option value="nenhuma">Nenhuma (mais rápida)</option>
+            <option value="leve">Leve</option><option value="forte">Forte (mais estável)</option>
+          </select></label>
+        <p class="suave pequeno">
+          <b>Como usar o HUD:</b> brilho no máximo, iPhone deitado no painel com a
+          parte de cima virada para você. Se o reflexo ficar de cabeça para baixo,
+          use a rotação 180°. Funciona melhor à noite.
+        </p>
+        <h2>Backup</h2>
+        <button type="button" id="b-exportar" class="largo">Exportar backup (JSON)</button>
+        <div style="height:10px"></div>
+        <button type="button" id="b-importar" class="largo">Importar backup</button>
+        <p id="info-wakelock" class="suave pequeno" style="margin-top:12px"></p>
+      </div>
+      <div class="dlg-acoes"><button type="submit" class="primario">Fechar</button></div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -10,5 +10,11 @@
     "nome": "Calc Tempo",
     "descricao": "Calculadora de horas, minutos e segundos.",
     "icone": "apps/calc-tempo/icons/icon-192.png"
+  },
+  {
+    "slug": "velocimetro",
+    "nome": "Velocímetro",
+    "descricao": "Velocímetro digital por GPS com modo de projeção no para-brisa (HUD).",
+    "icone": "apps/velocimetro/icons/icon-192.png"
   }
 ]

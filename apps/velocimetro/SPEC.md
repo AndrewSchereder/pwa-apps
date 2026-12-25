@@ -65,6 +65,20 @@ Nome curto na tela de início: **Velocímetro**.
 - Distância só soma trechos com boa precisão (≤ 30 m) para não inflar com
   saltos do GPS.
 
+## Decisões de implementação
+- Tela inicial com botão **Iniciar**: o iOS só libera tela ligada e som depois de
+  um toque, e é nesse momento que o app pede a localização.
+- Ajustes valem na hora (sem botão Salvar) e ficam guardados.
+- Leituras do GPS com menos de 0,8 s entre si são ignoradas no cálculo por
+  distância, para não gerar picos falsos.
+- A velocidade máxima usa a mediana das últimas 3 leituras: um salto isolado do
+  GPS não vira a máxima.
+- Ao voltar para o app depois de fechado, o trecho percorrido nesse meio tempo
+  não entra na distância.
+- No alerta, número e unidade ficam vermelhos (também no HUD).
+- A lógica de GPS fica em `gps.js`, testada por `teste.mjs`
+  (`node apps/velocimetro/teste.mjs`).
+
 ## Fora do escopo (por enquanto)
 - Histórico de viagens, mapa, radares, limites de velocidade automáticos da via.
 - Funcionar em segundo plano ou com a tela bloqueada.
